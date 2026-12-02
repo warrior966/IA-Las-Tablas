@@ -4,23 +4,22 @@ service cloud.firestore {
     function signedInAs(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
+
     function accountActive(uid) {
       return !exists(/databases/$(database)/documents/users/$(uid))
         || get(/databases/$(database)/documents/users/$(uid)).data.blocked != true;
     }
 
     match /users/{uid} {
-      // The client may read its own account status, but account fields are
-      // written only by the trusted server.
+      // Client can read its own account status; account fields are server-managed.
       allow read: if signedInAs(uid);
       allow write: if false;
 
-      match /conversations/{conversationId} {
-        allow read, create, update, delete: if signedInAs(uid) && accountActive(uid);
-
-        match /messages/{messageId} {
-          allow read, create, update, delete: if signedInAs(uid) && accountActive(uid);
-        }
+      // Allow the signed-in user to access documents in their own subcollections
+      // (conversations, messages, and future user-owned nested data).
+      // This does not grant writes to the /users/{uid} document itself.
+      match /{collectionId}/{document=**} {
+        allow read, write: if signedInAs(uid) && accountActive(uid);
       }
     }
   }
