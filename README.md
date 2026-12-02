@@ -6,7 +6,7 @@ Asistente con OpenAI, Firebase Authentication y Firestore, desplegable en Render
 - Registro e inicio de sesión por correo y Google.
 - Conversaciones y mensajes guardados por usuario en Firestore.
 - Memoria editable por usuario.
-- Chat con GPT-6 Astra mediante la API de OpenAI y generación de imágenes.
+- Chat con GPT-6 Astra mediante la API de OpenAI.
 - Lectura de PDF, DOCX, TXT, Markdown, CSV y archivos de código.
 - Asistencia para programación.
 
