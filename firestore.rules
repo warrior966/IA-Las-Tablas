@@ -7,7 +7,7 @@ service cloud.firestore {
 
     function accountActive(uid) {
       return !exists(/databases/$(database)/documents/users/$(uid))
-        || get(/databases/$(database)/documents/users/$(uid)).data.blocked != true;
+        || get(/databases/$(database)/documents/users/$(uid)).data.get('blocked', false) != true;
     }
 
     match /users/{uid} {
